@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Livie Botanicals: homepage mockup v1</title>
+<!--
+  Livie Botanicals homepage mockup. A static preview, not connected to Shopify.
+  Every section maps to a built-in Zest section (tick "Show Zest section names", or open with ?spec).
+  Fonts are the theme's: Cormorant (headings) and Source Sans (body; "Source Sans Pro" in Shopify's font picker).
+  Dotted-underlined values are placeholders waiting on the owners' inputs (I-numbers from Core Work 1).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FCFAF7; --band:#EFECE7; --ink:#222222; --muted:#5C5853; --line:#E3DED5;
+  --accent:#1E5A4A; --accent-ink:#FCFAF7; --dark:#1E3B32; --dark-muted:#C8CEC6;
+  --font-h:Cormorant,"Cormorant Garamond",Georgia,serif;
+  --font-b:"Source Sans 3","Source Sans Pro",system-ui,sans-serif;
+  --page:1280px; --gutter:48px; --section:64px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-b);font-size:17px;line-height:1.6}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--font-h);font-weight:500;margin:0;letter-spacing:0}
+h1{font-size:60px;line-height:1.06}
+h2{font-size:44px;line-height:1.1}
+h3{font-size:24px;line-height:1.15}
+p{margin:0}
+.wrap{max-width:var(--page);margin:0 auto;padding:0 var(--gutter)}
+.section{position:relative;padding:var(--section) 0}
+.band{background:var(--band)}
+.eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.lead{color:var(--muted);max-width:52ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;font:600 13px/1 var(--font-b);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:1px solid var(--accent);cursor:pointer}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-secondary{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px}
+.text-link{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-underline-offset:5px}
+.muted{color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.split img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.stack{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.icon{width:26px;height:26px;stroke:var(--accent);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Announcement bar + header */
+.announce{position:relative;background:var(--accent);color:var(--accent-ink);text-align:center;font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:11px 20px}
+.site-header{position:relative;background:var(--bg);border-bottom:1px solid var(--line)}
+.header-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:32px;min-height:78px}
+.logo{display:inline-flex;flex-direction:column;align-items:flex-end;text-decoration:none;color:var(--accent);font-family:var(--font-h);font-weight:600;font-size:32px;line-height:.9;letter-spacing:.06em}
+.logo span{font-family:var(--font-b);font-size:8.5px;font-weight:600;letter-spacing:.32em;margin-top:4px}
+.main-nav{display:flex;justify-content:center;gap:30px}
+.main-nav a{text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:10px 0}
+.main-nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.header-icons{display:flex;gap:6px}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;background:none;border:0;padding:0;color:var(--ink);cursor:pointer;position:relative}
+.icon-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.bag-count{position:absolute;top:6px;right:4px;min-width:17px;height:17px;border-radius:9px;background:var(--accent);color:var(--accent-ink);font-size:10.5px;font-weight:600;line-height:17px;text-align:center}
+.menu-btn,.mobile-only{display:none}
+
+/* Hero */
+.hero .split{grid-template-columns:5fr 6fr;gap:72px}
+.hero img{aspect-ratio:6/5}
+.hero h1{font-size:56px}
+.hero-note{font-size:14px;color:var(--muted)}
+
+/* Trust row */
+.trust{position:relative;border-bottom:1px solid var(--line);padding:28px 0}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.trust-item{display:flex;gap:14px;align-items:center;font-size:15px;line-height:1.35}
+
+/* Shop */
+.shop-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:32px}
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--line)}
+.tab{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:12px 0;font:600 13px/1 var(--font-b);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);cursor:pointer;min-height:44px}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.cards[hidden]{display:none}
+.card{display:flex;flex-direction:column;gap:14px;text-decoration:none;color:var(--ink)}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#E8E4DC}
+.card-body{display:flex;flex-direction:column;gap:4px}
+.card-line{font-size:15px;line-height:1.45;color:var(--muted)}
+.card-meta{font-size:14px;color:var(--muted)}
+.card-price{font-size:17px;font-weight:600;margin-top:4px}
+.shop-foot{margin-top:36px;text-align:center}
+
+/* Featured product */
+.featured .split{gap:72px}
+.price-line{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.price{font-size:24px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--bg);padding:6px 12px;font-size:14px}
+.buy{display:grid;grid-template-columns:120px 1fr;gap:12px;width:100%;max-width:480px}
+.qty{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--ink);height:50px;padding:0 6px}
+.qty button{width:36px;height:44px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--ink)}
+.buy .btn{width:100%}
+.buy .btn-secondary{grid-column:1/-1}
+.assure{display:flex;flex-direction:column;gap:8px;font-size:15px;color:var(--muted)}
+.assure div{display:flex;gap:10px;align-items:center}
+.assure .icon{width:20px;height:20px}
+
+/* Compare */
+.compare-head{margin-bottom:32px}
+.table-box{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:14px 16px;border-bottom:1px solid var(--ink)}
+td{padding:18px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+td:first-child{font-family:var(--font-h);font-size:22px;font-weight:500;white-space:nowrap}
+td a{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-underline-offset:5px;white-space:nowrap}
+.compare-cards{display:none}
+
+/* Botanicals */
+.bot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;margin:36px 0}
+.bot{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--ink);padding-top:22px}
+.bot p{font-size:16px;color:var(--muted)}
+
+/* Ritual */
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:32px;width:100%}
+.steps h3{font-size:22px;margin-bottom:12px}
+.steps ol{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:8px;font-size:16px;line-height:1.5}
+.steps li::before{content:counter(s);font-family:var(--font-h);font-size:22px;line-height:1.1;color:var(--accent)}
+
+/* Newsletter */
+.newsletter{background:var(--accent);color:var(--accent-ink);text-align:center}
+.newsletter .eyebrow{color:var(--accent-ink);opacity:.85}
+.newsletter p{max-width:52ch;margin:14px auto 0}
+.nl-form{display:flex;gap:10px;max-width:520px;margin:28px auto 0;text-align:left}
+.nl-field{flex:1;display:flex;flex-direction:column;gap:6px}
+.nl-field label{font-size:13px;font-weight:600;letter-spacing:.06em}
+.nl-field input{height:50px;border:1px solid var(--accent-ink);background:transparent;color:var(--accent-ink);padding:0 16px;font:16px var(--font-b)}
+.nl-field input::placeholder{color:var(--accent-ink);opacity:.7}
+.nl-form .btn{align-self:flex-end;background:var(--accent-ink);color:var(--accent);border-color:var(--accent-ink)}
+.consent{font-size:13px;opacity:.9;max-width:520px;margin:14px auto 0}
+
+/* FAQ */
+.faq .split{grid-template-columns:2fr 3fr;align-items:start}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-family:var(--font-h);font-size:23px;font-weight:500;line-height:1.25;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--font-b);font-size:24px;font-weight:400;color:var(--accent)}
+details[open] summary::after{content:"\2212"}
+details p{padding:0 0 22px;color:var(--muted);font-size:16px;max-width:60ch}
+
+/* Footer */
+.footer{position:relative;background:var(--dark);color:var(--bg);padding:64px 0 28px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.footer .logo{color:var(--bg)}
+.footer h3{font-family:var(--font-b);font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px}
+.footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.footer ul a{text-decoration:none;color:var(--dark-muted);font-size:15px}
+.footer ul a:hover{color:var(--bg);text-decoration:underline}
+.footer-about{display:flex;flex-direction:column;align-items:flex-start;gap:18px;color:var(--dark-muted);font-size:15px}
+.footer-about .icon{stroke:var(--bg)}
+.footer-bottom{margin-top:48px;padding-top:24px;border-top:1px solid rgba(252,250,247,.18);display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:13px;color:var(--dark-muted)}
+.pay{display:flex;flex-wrap:wrap;gap:6px}
+.pay span{border:1px solid rgba(252,250,247,.35);padding:3px 8px;font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--bg)}
+
+/* Mockup-only: Zest section labels and placeholders */
+.spec{display:none;position:absolute;top:8px;left:8px;z-index:5;background:#2B4BD8;color:#fff;font:600 11px/1.2 var(--font-b);letter-spacing:.03em;padding:5px 8px;border-radius:3px;text-transform:none}
+body.show-spec .spec{display:block}
+.spec-r{left:auto;right:8px;top:50%;transform:translateY(-50%)}
+.spec-c{left:50%;top:auto;bottom:3px;transform:translateX(-50%)}
+body.show-spec .ph{position:relative;text-decoration:underline dotted #2B4BD8 2px;text-underline-offset:4px;cursor:help}
+body.show-spec .ph:hover::after{content:attr(data-tip);position:absolute;left:0;top:100%;margin-top:6px;z-index:20;background:#2B4BD8;color:#fff;font:600 11.5px/1.3 var(--font-b);letter-spacing:0;text-transform:none;padding:5px 8px;border-radius:3px;white-space:nowrap}
+.controls{position:fixed;right:16px;bottom:16px;z-index:50;background:#fff;color:#222;border:1px solid #ccc;box-shadow:0 6px 24px rgba(0,0,0,.15);padding:12px 14px;font:13px/1.4 var(--font-b);display:flex;flex-direction:column;gap:8px;max-width:250px}
+.controls strong{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.controls label{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.controls select{font:13px var(--font-b)}
+.controls small{color:#666}
+.controls.collapsed > :not(.controls-toggle){display:none}
+.controls-toggle{background:none;border:0;padding:0;font:600 12px var(--font-b);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-align:left;color:#222}
+
+/* Tablet */
+@media (max-width:1023px){
+  :root{--gutter:32px}
+  .main-nav{gap:20px}
+  .split,.hero .split,.featured .split{gap:40px}
+  .trust-grid{grid-template-columns:repeat(2,1fr)}
+  .bot-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+/* Mobile (Zest switches to its mobile header below 768px) */
+@media (max-width:767px){
+  :root{--gutter:20px;--section:44px}
+  body{font-size:16px}
+  .announce .msg2{display:none}
+  h1,.hero h1{font-size:34px;line-height:1.1}
+  .btn-row .btn{flex:1 1 auto}
+  .spec{font-size:10px;padding:3px 6px;max-width:calc(100% - 16px)}
+  h2{font-size:32px}
+  h3{font-size:22px}
+  .header-row{grid-template-columns:44px 1fr auto;gap:8px;min-height:64px}
+  .menu-btn{display:inline-flex}
+  .logo{justify-self:center;font-size:27px}
+  .main-nav,.desk-only{display:none}
+  .split,.hero .split,.featured .split,.faq .split{grid-template-columns:1fr;gap:28px}
+  .hero{padding-top:0}
+  .hero .split{gap:24px}
+  .hero-media{margin:0 calc(var(--gutter) * -1)}
+  .split-media-last{order:-1}
+  .trust{padding:22px 0}
+  .trust-grid{gap:16px 14px}
+  .trust-item{font-size:14px;gap:10px}
+  .cards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:70%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);margin:0 calc(var(--gutter) * -1);padding:0 var(--gutter) 8px}
+  .card{scroll-snap-align:start}
+  .card-line{font-size:14px}
+  .card h3{font-size:20px}
+  .buy{grid-template-columns:104px 1fr}
+  .steps{grid-template-columns:1fr;gap:24px}
+  .table-box{display:none}
+  .compare-cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);margin:0 calc(var(--gutter) * -1);padding:0 var(--gutter) 8px}
+  .cmp{flex:0 0 78%;scroll-snap-align:start;background:var(--bg);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+  .cmp dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
+  .cmp dt{color:var(--muted)}
+  .cmp dd{margin:0}
+  .bot-grid{grid-template-columns:1fr;gap:24px;margin:28px 0}
+  .nl-form{flex-direction:column}
+  .nl-form .btn{align-self:stretch}
+  summary{font-size:21px}
+  .footer{padding-top:48px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px 20px}
+  .footer-about{grid-column:1/-1}
+  .controls{left:12px;right:12px;bottom:12px;max-width:none}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. Announcement bar -->
+<div class="announce">
+  <span class="spec spec-r">Header group · Announcement bar · accent scheme</span>
+  <span>Free UK delivery over <span class="ph" data-tip="Free-delivery threshold, waiting on I13">£65</span></span><span class="msg2"> &nbsp;·&nbsp; Tracked Royal Mail from <span class="ph" data-tip="Delivery prices, waiting on I13">£3.99</span></span>
+</div>
+
+<!-- 2. Header -->
+<header class="site-header">
+  <span class="spec spec-c">Header group · Header · logo left, menu centre, light scheme</span>
+  <div class="wrap header-row">
+    <button class="icon-btn menu-btn" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    <a class="logo ph" href="#" data-tip="Placeholder wordmark: logo files waiting on I9">LIVIE<span>BOTANICALS</span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="#">Face oils</a><a href="#">Body oils</a><a href="#">Shop all</a><a href="#">Ingredients</a><a href="#">Our story</a><a href="#">Help</a>
+    </nav>
+    <div class="header-icons">
+      <button class="icon-btn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <a class="icon-btn desk-only" href="#" aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+      <a class="icon-btn" href="#" aria-label="Bag, 0 items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="bag-count">0</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- 3. Hero -->
+<section class="section band hero">
+  <span class="spec">Image with text · image right (first on mobile) · beige scheme · the page's only H1</span>
+  <div class="wrap split">
+    <div class="stack">
+      <p class="eyebrow">Botanical face and body oils</p>
+      <h1 class="ph" data-tip="Lead angle, waiting on I12">Full-size botanical oils, with every ingredient named</h1>
+      <p class="lead">Six oils for face and body, made with plant oils, resins and botanical extracts. Every bottle lists its full ingredients in plain English.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#shop">Shop the oils</a>
+        <a class="btn btn-secondary" href="#compare">Find your oil</a>
+      </div>
+      <p class="hero-note"><span class="ph" data-tip="Sizes read from the labels; confirm with I1">30 ml face oils · 100 ml body oils</span> · Tracked UK delivery</p>
+    </div>
+    <div class="hero-media split-media-last">
+      <img src="img/hero.webp" width="1600" height="1333" alt="Bio-Active, Liquid Gold and Moringa Glow face oils on a white shelf in front of green leaves">
+    </div>
+  </div>
+</section>
+
+<!-- 4. Trust row -->
+<section class="trust" aria-label="Why Livie">
+  <span class="spec">Multicolumn · 4 columns, icons, compact · light scheme</span>
+  <div class="wrap trust-grid">
+    <div class="trust-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span>Free UK delivery over <span class="ph" data-tip="Waiting on I13">£65</span></span></div>
+    <div class="trust-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9L12 3Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span>Royal Mail Tracked from <span class="ph" data-tip="Waiting on I13">£3.99</span></span></div>
+    <div class="trust-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Z"/><path d="M5 19 13 11"/></svg><span>Every ingredient named</span></div>
+    <div class="trust-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.5 4.5 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.5-6.5 6-11Z"/></svg><span>Returns on unopened oils within <span class="ph" data-tip="Returns window, waiting on I14">28 days</span></span></div>
+  </div>
+</section>
+
+<!-- 5. Shop: collection tabs -->
+<section class="section" id="shop">
+  <span class="spec">Collection tabs · Face oils / Body oils collections · product cards with size and price per ml</span>
+  <div class="wrap">
+    <div class="shop-head">
+      <div>
+        <p class="eyebrow">Shop</p>
+        <h2>The oils</h2>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Product type">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="tab-face" id="t-face">Face oils</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="tab-body" id="t-body">Body oils</button>
+      </div>
+    </div>
+    <div class="cards" id="tab-face" role="tabpanel" aria-labelledby="t-face">
+      <a class="card" href="#"><img src="img/p-liquid-gold.webp" width="900" height="1125" alt="Liquid Gold face oil lying in a tray of dried petals and stones"><div class="card-body"><h3>Liquid Gold</h3><p class="card-line">Resin-infused face oil with frankincense and myrrh</p><p class="card-meta"><span class="ph" data-tip="Size from label; I1">30 ml</span> · £1.67 per ml</p><p class="card-price">£50.00</p></div></a>
+      <a class="card" href="#"><img src="img/p-moringa.webp" width="900" height="1125" alt="Moringa Glow face oil in front of green leaves"><div class="card-body"><h3>Moringa Glow</h3><p class="card-line">Radiance face oil with moringa leaf and citrus botanicals</p><p class="card-meta"><span class="ph" data-tip="Size from label; I1">30 ml</span> · £1.50 per ml</p><p class="card-price">£45.00</p></div></a>
+      <a class="card" href="#"><img src="img/p-bio-active.webp" width="900" height="1125" alt="Bio Active face oil in a tray with stones and green sprigs"><div class="card-body"><h3 class="ph" data-tip="Final name waiting on I2">Bio Active</h3><p class="card-line">Bakuchiol face oil with prickly pear oil</p><p class="card-meta"><span class="ph" data-tip="Size from label; I1">30 ml</span> · £1.83 per ml</p><p class="card-price">£55.00</p></div></a>
+    </div>
+    <div class="cards" id="tab-body" role="tabpanel" aria-labelledby="t-body" hidden>
+      <a class="card" href="#"><img src="img/p-veil.webp" width="900" height="1125" alt="Veil No.1 massage oil on a ring of white stones in front of a brick wall"><div class="card-body"><h3>Veil No.1</h3><p class="card-line">Massage oil with lavender, chamomile and frankincense</p><p class="card-meta"><span class="ph" data-tip="Size from label; I1">100 ml</span> · £0.38 per ml</p><p class="card-price">£38.00</p></div></a>
+      <a class="card" href="#"><img src="img/p-vanilla.webp" width="900" height="1125" alt="Vanilla Silk Elixir body oil in front of a brick wall"><div class="card-body"><h3>Vanilla Silk Elixir</h3><p class="card-line">Body oil slow-infused with real vanilla pods</p><p class="card-meta"><span class="ph" data-tip="Size from label; I1">100 ml</span> · £0.45 per ml</p><p class="card-price">£45.00</p></div></a>
+      <a class="card" href="#"><img src="img/p-recovery.webp" width="900" height="1125" alt="Recovery Massage Oil on a ring of white stones in front of a brick wall"><div class="card-body"><h3>Recovery Massage Oil</h3><p class="card-line">A botanical massage oil for after a workout</p><p class="card-meta"><span class="ph" data-tip="Size from label; I1">100 ml</span> · £0.50 per ml</p><p class="card-price">£50.00</p></div></a>
+    </div>
+    <div class="shop-foot"><a class="btn btn-secondary" href="#">Shop all oils</a></div>
+  </div>
+</section>
+
+<!-- 6. Featured product -->
+<section class="section featured" style="padding-top:0">
+  <span class="spec">Featured product · Liquid Gold · text from product metafields</span>
+  <div class="wrap split">
+    <img src="img/featured.webp" width="1200" height="1200" alt="Liquid Gold face oil in front, with Moringa Glow and Bio-Active behind">
+    <div class="stack">
+      <div>
+        <p class="eyebrow">Our signature face oil</p>
+        <h2>Liquid Gold</h2>
+      </div>
+      <p class="lead">A luxurious resin-infused botanical face oil, with frankincense and myrrh.</p>
+      <div class="price-line"><span class="price">£50.00</span><span class="muted"><span class="ph" data-tip="Size from label; I1">30 ml</span> · £1.67 per ml</span></div>
+      <div class="chips" aria-label="Key ingredients"><span class="chip">Frankincense</span><span class="chip">Myrrh</span><span class="chip ph" data-tip="Full key ingredients waiting on I3">+ key actives</span></div>
+      <div class="buy">
+        <div class="qty"><button aria-label="Decrease quantity">−</button><span>1</span><button aria-label="Increase quantity">+</button></div>
+        <a class="btn btn-primary" href="#">Add to bag</a>
+        <a class="btn btn-secondary" href="#">Buy it now</a>
+      </div>
+      <div class="assure">
+        <div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Free UK delivery over <span class="ph" data-tip="Waiting on I13">£65</span></div>
+        <div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg>Returns on unopened products within <span class="ph" data-tip="Waiting on I14">28 days</span></div>
+      </div>
+      <a class="text-link" href="#">View full details</a>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Brand story -->
+<section class="section band">
+  <span class="spec">Image with text · image right · beige scheme</span>
+  <div class="wrap split">
+    <div class="stack">
+      <p class="eyebrow">Our story</p>
+      <h2>Where nature, passion and motherhood meet</h2>
+      <p class="lead ph" data-tip="Founder story waiting on I10">[Two or three sentences on how Livie started, in the founders' own words. Coming from the owners.]</p>
+      <a class="btn btn-secondary" href="#">Read our story</a>
+    </div>
+    <img src="img/story.webp" width="1200" height="1200" alt="Moringa Glow, Bio-Active and Liquid Gold in a white tray with stones, flowers and leaves">
+  </div>
+</section>
+
+<!-- 8. Find your oil -->
+<section class="section" id="compare">
+  <span class="spec">Custom Liquid · plain HTML table (desktop) / swipe cards (mobile) · no app</span>
+  <div class="wrap">
+    <div class="compare-head">
+      <p class="eyebrow">Compare</p>
+      <h2>Find your oil</h2>
+      <p class="lead" style="margin-top:12px">All six oils side by side: where to use them, what's in them and what they cost per ml.</p>
+    </div>
+    <div class="table-box">
+      <table>
+        <thead><tr><th scope="col">Oil</th><th scope="col">Use on</th><th scope="col">Made with</th><th scope="col">Size</th><th scope="col">Price</th><th scope="col">Per ml</th><th scope="col"><span class="visually-hidden" style="position:absolute;left:-9999px">Link</span></th></tr></thead>
+        <tbody>
+          <tr><td>Liquid Gold</td><td>Face</td><td>Frankincense, myrrh</td><td>30 ml</td><td>£50</td><td>£1.67</td><td><a href="#">View</a></td></tr>
+          <tr><td>Moringa Glow</td><td>Face</td><td>Moringa leaf, citrus botanicals</td><td>30 ml</td><td>£45</td><td>£1.50</td><td><a href="#">View</a></td></tr>
+          <tr><td>Bio Active</td><td>Face</td><td>Bakuchiol, prickly pear oil</td><td>30 ml</td><td>£55</td><td>£1.83</td><td><a href="#">View</a></td></tr>
+          <tr><td>Veil No.1</td><td>Body, massage</td><td>Lavender, chamomile, frankincense</td><td>100 ml</td><td>£38</td><td>£0.38</td><td><a href="#">View</a></td></tr>
+          <tr><td>Vanilla Silk Elixir</td><td>Body</td><td>Real vanilla pods</td><td>100 ml</td><td>£45</td><td>£0.45</td><td><a href="#">View</a></td></tr>
+          <tr><td>Recovery Massage Oil</td><td>Body, massage</td><td><span class="ph" data-tip="Key botanicals waiting on I3">[key botanicals]</span></td><td>100 ml</td><td>£50</td><td>£0.50</td><td><a href="#">View</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="compare-cards">
+      <div class="cmp"><h3>Liquid Gold</h3><dl><dt>Use on</dt><dd>Face</dd><dt>Made with</dt><dd>Frankincense, myrrh</dd><dt>Size</dt><dd>30 ml · £1.67/ml</dd><dt>Price</dt><dd>£50</dd></dl></div>
+      <div class="cmp"><h3>Moringa Glow</h3><dl><dt>Use on</dt><dd>Face</dd><dt>Made with</dt><dd>Moringa leaf, citrus botanicals</dd><dt>Size</dt><dd>30 ml · £1.50/ml</dd><dt>Price</dt><dd>£45</dd></dl></div>
+      <div class="cmp"><h3>Bio Active</h3><dl><dt>Use on</dt><dd>Face</dd><dt>Made with</dt><dd>Bakuchiol, prickly pear oil</dd><dt>Size</dt><dd>30 ml · £1.83/ml</dd><dt>Price</dt><dd>£55</dd></dl></div>
+      <div class="cmp"><h3>Veil No.1</h3><dl><dt>Use on</dt><dd>Body, massage</dd><dt>Made with</dt><dd>Lavender, chamomile, frankincense</dd><dt>Size</dt><dd>100 ml · £0.38/ml</dd><dt>Price</dt><dd>£38</dd></dl></div>
+      <div class="cmp"><h3>Vanilla Silk Elixir</h3><dl><dt>Use on</dt><dd>Body</dd><dt>Made with</dt><dd>Real vanilla pods</dd><dt>Size</dt><dd>100 ml · £0.45/ml</dd><dt>Price</dt><dd>£45</dd></dl></div>
+      <div class="cmp"><h3>Recovery Massage Oil</h3><dl><dt>Use on</dt><dd>Body, massage</dd><dt>Made with</dt><dd><span class="ph" data-tip="Waiting on I3">[key botanicals]</span></dd><dt>Size</dt><dd>100 ml · £0.50/ml</dd><dt>Price</dt><dd>£50</dd></dl></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Hero botanicals -->
+<section class="section band">
+  <span class="spec">Multicolumn · 4 columns, text only · beige scheme</span>
+  <div class="wrap">
+    <p class="eyebrow">Ingredients</p>
+    <h2>What's inside</h2>
+    <div class="bot-grid">
+      <div class="bot"><h3>Frankincense and myrrh</h3><p>Aromatic resins, infused into Liquid Gold.</p></div>
+      <div class="bot"><h3>Moringa leaf</h3><p>Paired with citrus botanicals in Moringa Glow.</p></div>
+      <div class="bot"><h3>Bakuchiol</h3><p>A plant-based alternative to retinol, in Bio Active with prickly pear oil.</p></div>
+      <div class="bot"><h3>Real vanilla pods</h3><p>Slow-infused into Vanilla Silk Elixir.</p></div>
+    </div>
+    <a class="text-link" href="#">Explore the ingredients</a>
+  </div>
+</section>
+
+<!-- 10. Ritual -->
+<section class="section">
+  <span class="spec">Image with text · image left · light scheme · steps as rich text</span>
+  <div class="wrap split">
+    <img src="img/ritual.webp" width="1200" height="1200" alt="Vanilla Silk Elixir on a ring of white stones between woven lanterns">
+    <div class="stack">
+      <div>
+        <p class="eyebrow">How to use</p>
+        <h2>Make it a ritual</h2>
+      </div>
+      <div class="steps ph" data-tip="How-to-use steps to confirm with the owners (I6)">
+        <div><h3>Face oils</h3><ol><li>Warm 3–4 drops between your palms.</li><li>Press gently onto clean skin.</li><li>Massage upwards and outwards.</li></ol></div>
+        <div><h3>Body and massage oils</h3><ol><li>Pump a little oil into your hands.</li><li>Massage into skin with long strokes.</li><li>Let it absorb before dressing.</li></ol></div>
+      </div>
+      <a class="btn btn-secondary" href="#">Read the how-to guide</a>
+    </div>
+  </div>
+</section>
+
+<!-- 11. Newsletter -->
+<section class="section newsletter">
+  <span class="spec">Newsletter · accent scheme · consent line under the form</span>
+  <div class="wrap">
+    <p class="eyebrow">The Livie list</p>
+    <h2>Join the Livie list</h2>
+    <p>New oils, rituals and offers by email, and <span class="ph" data-tip="Welcome offer waiting on I15">10% off</span> your first order.</p>
+    <form class="nl-form" onsubmit="return false">
+      <div class="nl-field"><label for="nl-email">Email address</label><input id="nl-email" type="email" placeholder="you@example.com" autocomplete="email"></div>
+      <button class="btn" type="submit">Sign up</button>
+    </form>
+    <p class="consent">By signing up you agree to receive marketing emails from Livie Botanicals. Unsubscribe at any time. See our <a href="#">Privacy policy</a>.</p>
+  </div>
+</section>
+
+<!-- 12. FAQ -->
+<section class="section faq">
+  <span class="spec">Collapsible tabs · 5 questions · first one open</span>
+  <div class="wrap split">
+    <div class="stack">
+      <div>
+        <p class="eyebrow">Help</p>
+        <h2>Questions</h2>
+      </div>
+      <p class="lead">Delivery, returns and choosing an oil. Can't find your answer? We reply to every message.</p>
+      <div class="btn-row"><a class="btn btn-secondary" href="#">All FAQs</a><a class="btn btn-secondary" href="#">Contact us</a></div>
+    </div>
+    <div>
+      <details open><summary>How much is delivery?</summary><p>Standard delivery is <span class="ph" data-tip="I13">£3.99</span> and Royal Mail Tracked 24 is <span class="ph" data-tip="I13">£5.99</span>. Orders over <span class="ph" data-tip="I13">£65</span> ship free. We deliver within Great Britain.</p></details>
+      <details><summary>Can I return my order?</summary><p>Yes. Unopened products can be returned within <span class="ph" data-tip="I14">28 days</span>. For hygiene reasons we can't accept opened products.</p></details>
+      <details><summary>Which oil is right for me?</summary><p>Our face oils come in 30 ml bottles and our body oils in 100 ml. See all six side by side in Find your oil above, or send us a message and we'll help.</p></details>
+      <details><summary>How long does a bottle last?</summary><p class="ph" data-tip="Waiting on I1 and I6">[Answer to come from the owners.]</p></details>
+      <details><summary>What's in the oils?</summary><p>Every product page lists the full ingredients exactly as they appear on the label.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 13. Footer -->
+<footer class="footer">
+  <span class="spec">Footer group · Footer · dark scheme · newsletter block off (newsletter section above)</span>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="logo" href="#">LIVIE<span>BOTANICALS</span></a>
+        <p>Botanical face and body oils.</p>
+        <a href="#" aria-label="Livie Botanicals on Instagram" style="width:44px;height:44px;display:inline-flex;align-items:center"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
+      </div>
+      <div><h3>Shop</h3><ul><li><a href="#">Face oils</a></li><li><a href="#">Body oils</a></li><li><a href="#">Shop all</a></li></ul></div>
+      <div><h3>Help</h3><ul><li><a href="#">FAQ</a></li><li><a href="#">Delivery &amp; returns</a></li><li><a href="#">Contact</a></li><li><a href="#">Cookie preferences</a></li></ul></div>
+      <div><h3>Legal</h3><ul><li><a href="#">Terms of service</a></li><li><a href="#">Privacy policy</a></li><li><a href="#">Refund policy</a></li><li><a href="#">Shipping policy</a></li><li><a href="#">Cookie policy</a></li><li><a href="#">Reviews policy</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Livie Botanicals Ltd, registered in England and Wales, company no. 17290163. Registered office: Physio B, 71 The Grove, Ealing, London W5 5LL.</p>
+      <div class="pay" aria-label="Payment methods"><span>Visa</span><span>Mastercard</span><span>Amex</span><span>Apple Pay</span><span>Google Pay</span><span>PayPal</span><span>Klarna</span></div>
+    </div>
+  </div>
+</footer>
+
+<!-- Mockup controls (not part of the site) -->
+<aside class="controls" aria-label="Mockup controls">
+  <button class="controls-toggle" type="button" aria-expanded="true">Mockup controls ▾</button>
+  <label>Show Zest section names <input type="checkbox" id="c-spec"></label>
+  <label>Accent
+    <select id="c-accent">
+      <option value="#1E5A4A">Label green</option>
+      <option value="#A9502F">Cosmo terracotta</option>
+      <option value="#222222">Charcoal</option>
+    </select>
+  </label>
+  <label>Feature band
+    <select id="c-band">
+      <option value="#EFECE7">Cosmo beige</option>
+      <option value="#E8ECE0">Pale sage</option>
+    </select>
+  </label>
+  <label>Footer
+    <select id="c-dark">
+      <option value="#1E3B32">Deep green</option>
+      <option value="#222222">Charcoal</option>
+    </select>
+  </label>
+  <small>Dotted underline = placeholder waiting on the owners (hover for which input).</small>
+</aside>
+
+<script>
+// Collection tabs
+document.querySelectorAll('.tab').forEach(function (tab) {
+  tab.addEventListener('click', function () {
+    document.querySelectorAll('.tab').forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on);
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  });
+});
+// Mockup controls (start collapsed on phones so they don't cover the page)
+var root = document.documentElement.style;
+if (new URLSearchParams(location.search).has('spec')) {
+  document.body.classList.add('show-spec'); document.getElementById('c-spec').checked = true;
+}
+if (window.matchMedia('(max-width: 767px)').matches) {
+  var box = document.querySelector('.controls'); box.classList.add('collapsed');
+  box.querySelector('.controls-toggle').textContent = 'Mockup controls ▸';
+}
+document.getElementById('c-spec').addEventListener('change', function (e) { document.body.classList.toggle('show-spec', e.target.checked); });
+document.getElementById('c-accent').addEventListener('change', function (e) { root.setProperty('--accent', e.target.value); });
+document.getElementById('c-band').addEventListener('change', function (e) { root.setProperty('--band', e.target.value); });
+document.getElementById('c-dark').addEventListener('change', function (e) { root.setProperty('--dark', e.target.value); });
+document.querySelector('.controls-toggle').addEventListener('click', function (e) {
+  var box = e.target.closest('.controls'); box.classList.toggle('collapsed');
+  e.target.setAttribute('aria-expanded', !box.classList.contains('collapsed'));
+  e.target.textContent = box.classList.contains('collapsed') ? 'Mockup controls ▸' : 'Mockup controls ▾';
+});
+</script>
+</body>
+</html>
